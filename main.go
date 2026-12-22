@@ -4,6 +4,7 @@ import (
 	"github.com/cloudwego/kitex/server"
 	"github.com/kouleen/common/bootstrap"
 	"github.com/kouleen/common/middleware"
+	_ "github.com/kouleen/guild-center/message"
 	"github.com/kouleen/idl/kitex_gen/guild/guildservice"
 	"github.com/kouleen/idl/kitex_gen/rpc"
 )

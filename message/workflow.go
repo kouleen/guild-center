@@ -20,7 +20,7 @@ import (
 type WorkflowReview struct{}
 
 func (WorkflowReview) Queue() string {
-	return common.ROOM_FLOW_REVIEW_QUEUE
+	return common.GUILD_FLOW_REVIEW_QUEUE
 }
 
 func (WorkflowReview) HandleMessage(ctx context.Context, msg *message.Message) error {
