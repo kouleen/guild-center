@@ -33,12 +33,18 @@ func QueryChangePage(ctx context.Context, req *guild.GuildChangeRequest) (resp [
 }
 
 func getGuildChangeQuery(ctx context.Context, req *guild.GuildChangeRequest) *gorm.DB {
-	query := mysql.GetReadMysqlDDB().WithContext(ctx).Where("is_delete = 0")
+	query := mysql.GetReadMysqlDDB().WithContext(ctx).Model(&modle.GuildChange{}).Where("is_delete = 0")
 	if req.MemberId != nil {
 		query = query.Where("member_id = ?", *req.MemberId)
 	}
 	if req.GetChangeType() != "" {
 		query = query.Where("change_type = ?", req.GetChangeType())
+	}
+	if req.BeforeRole != nil {
+		query = query.Where("before_role = ?", req.GetBeforeRole())
+	}
+	if req.AfterRole != nil {
+		query = query.Where("after_role = ?", req.GetAfterRole())
 	}
 	return query
 }
