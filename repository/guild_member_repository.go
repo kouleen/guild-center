@@ -86,7 +86,7 @@ func CreateMember(ctx context.Context, entity *modle.GuildMember) error {
 }
 
 func UpdateMember(ctx context.Context, entity *modle.GuildMember) error {
-	return mysql.GetWriteMysqlDDB().WithContext(ctx).Save(entity).Error
+	return mysql.GetWriteMysqlDDB().WithContext(ctx).Where("id = ?", entity.ID).Save(entity).Error
 }
 
 func BatchDeleteMember(ctx context.Context, idList []int64) error {
